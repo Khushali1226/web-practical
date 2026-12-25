@@ -1,0 +1,305 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f5f5;
+    counter-reset: products;
+}
+
+/* Offer Bar */
+
+.offer {
+    background-color: #161625;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Navigation Bar */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px 6%;
+    box-shadow: 0 2px 10px #00000015;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    color: #171722;
+    font-size: 32px;
+}
+
+header h1 span {
+    color: crimson;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: crimson;
+}
+
+.cart {
+    background: #171722;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Banner */
+
+.banner {
+    margin: 30px 6%;
+    height: 400px;
+    background:
+        linear-gradient(90deg, #a70523 25%, transparent 75%),
+        url("images/0.jpg");
+
+    background-position: center;
+    background-size: cover;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    padding: 6%;
+    color: white;
+}
+
+.banner h4 {
+    letter-spacing: 3px;
+}
+
+.banner h2 {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.banner p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.shop {
+    background: white;
+    color: black;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.shop:hover {
+    background: black;
+    color: white;
+}
+
+/* Products */
+
+.heading {
+    text-align: center;
+    font-size: 35px;
+    margin: 40px 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 0 6%;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000015;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px #00000030;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+del {
+    color: gray;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* Add to Cart */
+
+.card input {
+    position: absolute;
+    opacity: 0;
+}
+
+.button {
+    display: block;
+    background: #171722;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button::after {
+    content: "Add to Cart";
+}
+
+.button:hover {
+    background: crimson;
+}
+
+.card input:checked + .button {
+    background: green;
+}
+
+.card input:checked + .button::after {
+    content: "✓ Added to Cart";
+}
+
+.card input:checked {
+    counter-increment: products;
+}
+
+/* Shopping Cart */
+
+#cart {
+    margin: 50px 6%;
+    background: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.count {
+    margin: 20px;
+    font-size: 20px;
+}
+
+.count::after {
+    content: counter(products);
+}
+
+#cart a {
+    color: crimson;
+    font-weight: bold;
+}
+
+/* About Section */
+
+#about {
+    text-align: center;
+    padding: 50px 10%;
+    background: #e9e9ed;
+}
+
+#about p {
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+    background: #171722;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer p {
+    margin: 12px;
+}
+
+footer hr {
+    margin: 20px;
+    border: 1px solid #444;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .banner h2 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 6px;
+        font-size: 14px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        height: 300px;
+    }
+
+    .banner h2 {
+        font-size: 38px;
+    }
+
+    .banner p {
+        font-size: 16px;
+    }
+
+    .heading {
+        font-size: 28px;
+    }
+}
